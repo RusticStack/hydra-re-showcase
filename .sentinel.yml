@@ -1,0 +1,11 @@
+schema: 1
+on:
+  push: { branches: [main] }
+  pull_request: {}
+jobs:
+  validate:
+    image: "python:3.12"
+    resources: { cpu: 1, memory: "1GiB" }
+    timeout: 10m
+    steps:
+      - { id: check, run: python scripts/build_index.py --check }
